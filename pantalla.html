@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Juegos en la tele</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="estilo.css?v=1">
+</head>
+<body class="tv">
+<div id="esc"></div>
+<p id="red" hidden>Sin internet. Se actualiza sola cuando regrese.</p>
+<script src="config.js?v=1"></script><script src="base.js?v=1"></script><script src="escenario.js?v=1"></script>
+<script>
+/* Esto es lo que se manda al Chromecast. Hace caso a lo que se escoja desde el celular o la computadora */
+(async()=>{
+ const cod=limpia(location.hash.slice(1)),cs=new Set();
+ navigator.presentation?.receiver?.connectionList.then(l=>{const oye=c=>cs.add(c);l.connections.forEach(oye);l.onconnectionavailable=e=>oye(e.connection)}).catch(()=>{});
+ const base=await conecta(()=>{$('red').hidden=false});$('red').hidden=true;
+ const e=hazEscenario($('esc'),{cod,tv:true,base});base.sigue(cod,x=>e.obedece(x));
+})();
+</script>
+</body>
+</html>

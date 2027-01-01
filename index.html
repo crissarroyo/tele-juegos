@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Juegos en la tele</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0826">
+<link rel="icon" href="img/icono.png">
+<link rel="stylesheet" href="estilo.css?v=1">
+</head>
+<body class="pc">
+<div id="esc"></div>
+<main id="panel">
+ <section class="p1">
+  <h1>Juegos en la tele</h1>
+  <div id="ini"><button class="xl" id="b-t">Transmitir a la tele</button><button id="b-a">Verla en esta pantalla</button></div>
+  <div id="lej" hidden><p class="bien">Se está viendo en la tele. Deja abierta esta pestaña y la computadora prendida.</p><div id="bot"></div><div class="fila"><button data-g="menu">Mostrar el menú</button><button data-r="1">Recargar el juego</button><button id="b-d">Dejar de transmitir</button></div></div>
+  <p id="av" role="status">Conectando…</p>
+ </section>
+ <section class="p2"><div id="qr"></div><p>Escanea este código para cambiar de juego desde tu celular</p><a id="liga" target="_blank" rel="noopener">Abrir el control aquí</a></section>
+</main>
+<div id="barra"></div>
+<p id="red" hidden>Sin internet. Se actualiza sola cuando regrese.</p>
+<script src="config.js?v=1"></script><script src="qr.js?v=1"></script><script src="base.js?v=1"></script><script src="escenario.js?v=1"></script><script src="pc.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Control de la tele</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0826">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tele">
+<link rel="icon" href="img/icono.png"><link rel="apple-touch-icon" href="img/icono.png">
+<link rel="stylesheet" href="estilo.css?v=1">
+</head>
+<body class="ctl">
+<main>
+ <h1>¿Qué ponemos en la tele?</h1>
+ <p id="est" role="status">Conectando…</p>
+ <div id="bot"></div>
+ <div class="fila"><button data-g="menu">Mostrar el menú</button><button data-r="1">Recargar el juego</button></div>
+ <p class="nota">Al cambiar de juego no se pierde la partida: cuando regreses sigue donde iba. Solo hay que escanear el código del juego nuevo.</p>
+ <form id="f" hidden><label for="c">Escribe el código de 6 letras de la tele</label><input id="c" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="submit">Entrar</button></form>
+</main>
+<script src="config.js?v=1"></script><script src="base.js?v=1"></script><script src="control.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+ "rules": {
+  ".read": false,
+  ".write": false,
+  "tele": {
+   "$c": {
+    ".read": "auth != null && $c.matches(/^[A-Z][A-Z][A-Z][A-Z][A-Z][A-Z]$/)",
+    "g": {
+     ".write": "auth != null && $c.matches(/^[A-Z][A-Z][A-Z][A-Z][A-Z][A-Z]$/)",
+     ".validate": "newData.isString() && newData.val().matches(/^(menu|vas|cien|precio)$/)"
+    },
+    "r": {
+     ".write": "auth != null && $c.matches(/^[A-Z][A-Z][A-Z][A-Z][A-Z][A-Z]$/)",
+     ".validate": "newData.val() === now"
+    },
+    "j": {
+     "$g": {
+      ".write": "auth != null && $c.matches(/^[A-Z][A-Z][A-Z][A-Z][A-Z][A-Z]$/)",
+      ".validate": "$g.matches(/^(vas|cien|precio)$/) && newData.isString() && newData.val().matches(/^[A-Z][A-Z][A-Z][A-Z]$/)"
+     }
+    },
+    "est": {
+     ".write": "auth != null && $c.matches(/^[A-Z][A-Z][A-Z][A-Z][A-Z][A-Z]$/)",
+     ".validate": "newData.hasChildren(['g','t','id'])",
+     "g": {
+      ".validate": "newData.isString() && newData.val().matches(/^(menu|vas|cien|precio)$/)"
+     },
+     "j": {
+      ".validate": "newData.isString() && newData.val().matches(/^[A-Z][A-Z][A-Z][A-Z]$/)"
+     },
+     "s": {
+      ".validate": "newData.isString() && newData.val().length <= 12"
+     },
+     "l": {
+      ".validate": "newData.isBoolean()"
+     },
+     "tv": {
+      ".validate": "newData.isBoolean()"
+     },
+     "id": {
+      ".validate": "newData.isString() && newData.val().length <= 20"
+     },
+     "t": {
+      ".validate": "newData.val() === now"
+     },
+     "$x": {
+      ".validate": false
+     }
+    },
+    "$x": {
+     ".validate": false
+    }
+   }
+  }
+ }
+}
