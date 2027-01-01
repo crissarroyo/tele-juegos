@@ -3,7 +3,8 @@ const CONF=window.CONEX;
 const JUEGOS={
  cien:{n:'100 mexicanos dijeron',u:'../100-mexicanos-dijeron/tele.html',p:'mexdij-',i:'img/cien.webp'},
  precio:{n:'Atínale al precio',u:'../atinale-al-precio/tele.html',p:'atinale-',i:'img/precio.webp'},
- vas:{n:'¿Vas o no vas?',u:'../vas-o-no-vas/tele.html',p:'vas-',i:'img/vas.webp'}
+ vas:{n:'¿Vas o no vas?',u:'../vas-o-no-vas/tele.html',p:'vas-',i:'img/vas.webp'},
+ rival:{n:'El rival más débil',u:'../el-rival-mas-debil/tele.html',p:'rivmd-',i:'img/rival.webp'}
 };
 const TS={'.sv':'timestamp'},$=i=>document.getElementById(i);
 const guarda=(caja,pre)=>({get(k,d=null){try{const v=caja().getItem(pre+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v===null?caja().removeItem(pre+k):caja().setItem(pre+k,JSON.stringify(v))}catch(e){}}});

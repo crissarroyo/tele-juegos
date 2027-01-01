@@ -7,7 +7,7 @@
     ".read": "auth != null && $c.matches(/^[A-Z][A-Z][A-Z][A-Z][A-Z][A-Z]$/)",
     "g": {
      ".write": "auth != null && $c.matches(/^[A-Z][A-Z][A-Z][A-Z][A-Z][A-Z]$/)",
-     ".validate": "newData.isString() && newData.val().matches(/^(menu|vas|cien|precio)$/)"
+     ".validate": "newData.isString() && newData.val().matches(/^(menu|vas|cien|precio|rival)$/)"
     },
     "r": {
      ".write": "auth != null && $c.matches(/^[A-Z][A-Z][A-Z][A-Z][A-Z][A-Z]$/)",
@@ -16,14 +16,14 @@
     "j": {
      "$g": {
       ".write": "auth != null && $c.matches(/^[A-Z][A-Z][A-Z][A-Z][A-Z][A-Z]$/)",
-      ".validate": "$g.matches(/^(vas|cien|precio)$/) && newData.isString() && newData.val().matches(/^[A-Z][A-Z][A-Z][A-Z]$/)"
+      ".validate": "$g.matches(/^(vas|cien|precio|rival)$/) && newData.isString() && newData.val().matches(/^[A-Z][A-Z][A-Z][A-Z]$/)"
      }
     },
     "est": {
      ".write": "auth != null && $c.matches(/^[A-Z][A-Z][A-Z][A-Z][A-Z][A-Z]$/)",
      ".validate": "newData.hasChildren(['g','t','id'])",
      "g": {
-      ".validate": "newData.isString() && newData.val().matches(/^(menu|vas|cien|precio)$/)"
+      ".validate": "newData.isString() && newData.val().matches(/^(menu|vas|cien|precio|rival)$/)"
      },
      "j": {
       ".validate": "newData.isString() && newData.val().matches(/^[A-Z][A-Z][A-Z][A-Z]$/)"

@@ -12,7 +12,7 @@ function hazEscenario(caja,{cod,tv,base,mueve}){
   try{sessionStorage.setItem(J.p+'tele-on','1');sessionStorage.removeItem(J.p+'tele-con')}catch(e){}
   f=document.createElement('iframe');f.allow='autoplay; fullscreen; screen-wake-lock';f.title=J.n;desde=Date.now();ult='';igual=0;
   f.onload=()=>{const d=doc();if(!d)return;const s=d.createElement('style');s.textContent=CSS;d.head.append(s);
-   /* En la tele se dibuja en el tamaño ligero que esos dos juegos ya traen para transmitir. En ¿Vas o no vas? ese modo congela la imagen, así que no se usa */
+   /* En la tele se dibuja en el tamaño ligero que esos juegos ya traen para transmitir. En ¿Vas o no vas? ese modo congela la imagen, así que no se usa */
    if(tv&&g!=='vas')try{f.contentWindow.eval('Escena.lento(true)')}catch(e){console.warn(e)}
    if(mueve)for(const e of['pointermove','pointerdown','keydown'])d.addEventListener(e,mueve)};
   f.src=J.u+'?n='+Date.now()+(j[g]?'#'+j[g]:'');caja.prepend(f)};
