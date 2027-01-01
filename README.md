@@ -20,6 +20,6 @@ Los juegos no se modifican: se abre su misma `tele.html`. Por eso las cinco pág
 
 Cada pantalla tiene un código de 6 letras. En `tele/CÓDIGO` se guarda `g` (qué juego va), `r` (recargar), `j` (la partida de cada juego, para regresar a ella) y `est` (cómo va la tele).
 
-Para agregar otro juego: ponerlo en `JUEGOS` (`base.js`), en las expresiones `vas|cien|precio|rival` de las reglas y volver a publicarlas.
+Para agregar otro juego: ponerlo en `JUEGOS` (`base.js`) y en `juegos.json`, en las expresiones `vas|cien|precio|rival` de las reglas y volver a publicarlas.
 
 Al cambiar un archivo hay que subir el número de `?v=` en los tres HTML.

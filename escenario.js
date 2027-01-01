@@ -17,7 +17,7 @@ function hazEscenario(caja,{cod,tv,base,mueve}){
    if(mueve)for(const e of['pointermove','pointerdown','keydown'])d.addEventListener(e,mueve)};
   f.src=J.u+'?n='+Date.now()+(j[g]?'#'+j[g]:'');caja.prepend(f)};
  /* Cambia de juego con el telón cerrado: así no se ve el brinco de uno a otro */
- const cambia=async(n,otra)=>{if(n===g&&!otra)return;const t=++turno;g=n;listo=false;entre=true;if(n!=='menu'){tl.className='tl '+n;tl.innerHTML=letrero(n);telon.classList.remove('anda');void telon.offsetWidth;telon.classList.add('ve','anda')}avisa();await espera(f||n!=='menu'?650:0);if(t!==turno||muerto)return;entre=false;
+ const cambia=async(n,otra)=>{if(n===g&&!otra)return;if(n!=='menu'&&!JUEGOS[n]&&!await conoce(n))return;const t=++turno;g=n;listo=false;entre=true;if(n!=='menu'){tl.className='tl '+n;tl.innerHTML=letrero(n);telon.classList.remove('anda');void telon.offsetWidth;telon.classList.add('ve','anda')}avisa();await espera(f||n!=='menu'?650:0);if(t!==turno||muerto)return;entre=false;
   if(n==='menu'){quita();caja.classList.remove('juega');telon.classList.remove('ve');listo=true;avisa();return}caja.classList.add('juega');arma()};
  /* Le cuenta al control cómo va: qué juego está, si ya se ve y si suena */
  const avisa=(ya)=>{if(!g)return;const d=entre?null:doc(),e={g,l:listo,tv:!!tv,id:yo,s:!d||g==='menu'||d.getElementById('toca')?.hidden!==false?'ok':'mudo'},h=f&&listo?hash():'';if(h)e.j=h;const k=JSON.stringify(e);if(!ya&&k===dicho)return;dicho=k;base.pon(cod,{est:{...e,t:TS}}).catch(()=>{dicho=''})};

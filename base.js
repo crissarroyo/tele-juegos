@@ -6,6 +6,8 @@ const JUEGOS={
  vas:{n:'¿Vas o no vas?',u:'../vas-o-no-vas/tele.html',p:'vas-',i:'img/vas.webp'},
  rival:{n:'El rival más débil',u:'../el-rival-mas-debil/tele.html',p:'rivmd-',i:'img/rival-letrero.webp'}
 };
+/* Si piden un juego que se agregó después de abrir esta pantalla, se vuelve a leer la lista (juegos.json): así no hay que transmitir otra vez */
+const conoce=async k=>{if(k==='menu'||JUEGOS[k])return true;try{Object.assign(JUEGOS,await(await fetch('juegos.json?n='+Date.now(),{cache:'no-store'})).json())}catch(e){console.warn(e)}return !!JUEGOS[k]};
 const TS={'.sv':'timestamp'},$=i=>document.getElementById(i);
 const guarda=(caja,pre)=>({get(k,d=null){try{const v=caja().getItem(pre+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v===null?caja().removeItem(pre+k):caja().setItem(pre+k,JSON.stringify(v))}catch(e){}}});
 const LS=guarda(()=>localStorage,'telej-'),SS=guarda(()=>sessionStorage,'telej-');
